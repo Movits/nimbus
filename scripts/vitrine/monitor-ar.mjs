@@ -7,11 +7,14 @@
  * enquanto a loja mostrava "Produto de exemplo" com desconto falso e as
  * coleções vazias da vitrine seguiam no ar. Este portão confere o que importa
  * em qualquer estado da loja:
- *   1. landing, vitrine e loja respondem 200;
+ *   1. landing e vitrine respondem 200;
  *   2. as páginas institucionais da vitrine respondem 200;
- *   3. nenhuma página da loja mostra produto de exemplo do tema;
- *   4. com a vitrine fechada, /loja/c/* não tem coleção: só um redirecionamento
- *      sem índice para /loja/ (o menu da loja Nuvemshop aponta para lá).
+ *   3. com MODO_LOJA "fechada", /loja/c/* não tem coleção: só um
+ *      redirecionamento sem índice para /loja/;
+ *   4. com MODO_LOJA "exemplo" ou "aberta", /loja/c/* responde 200 (e, no
+ *      exemplo, mostra a faixa "Loja em montagem").
+ * A loja da Nuvemshop (loja.nimbuswear.com.br) saiu da conferência em
+ * 14/12/2026: o domínio caiu em 13/11, quando a loja desceu para o Começo.
  *
  * Sai com código 1 se algo falhar. SKIP_REDE=1 pula (CI sem rede).
  */
@@ -26,7 +29,10 @@ if (process.env.SKIP_REDE === "1") {
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const gerador = readFileSync(join(RAIZ, "scripts/vitrine/build-paginas.mjs"), "utf8");
-const aberta = /const VITRINE_ABERTA = true/.test(gerador);
+// O estado mora em MODO_LOJA ("fechada" | "exemplo" | "aberta") desde 26/11/2026.
+const modo = (gerador.match(/const MODO_LOJA = "(\w+)"/) || [])[1];
+if (!modo) throw new Error("monitor-ar: não achei MODO_LOJA em build-paginas.mjs");
+const fechada = modo === "fechada";
 
 const UA = { "user-agent": "Mozilla/5.0 (compatible; NimbusMonitor/1.0)" };
 const pega = async (url) => {
@@ -49,26 +55,15 @@ for (const url of [
   "https://nimbuswear.com.br/loja/envios/",
   "https://nimbuswear.com.br/loja/trocas/",
   "https://nimbuswear.com.br/loja/privacidade/",
-  "https://loja.nimbuswear.com.br/",
+  // loja.nimbuswear.com.br saiu em 13/11/2026: a Nuvemshop foi para o plano
+  // Começo e o domínio próprio caiu. Volta como redirecionamento para /loja/
+  // no passo 8 do plano da loja própria; aí entra uma conferência de redirect.
 ]) {
   const r = await pega(url);
   (r.status === 200 ? ok : falhas).push(`${r.status} ${url}${r.erro ? ` (${r.erro})` : ""}`);
 }
 
-for (const url of [
-  "https://loja.nimbuswear.com.br/",
-  "https://loja.nimbuswear.com.br/produtos/",
-  "https://loja.nimbuswear.com.br/street/",
-  "https://loja.nimbuswear.com.br/reliquia/",
-  "https://loja.nimbuswear.com.br/nuvem/",
-]) {
-  const r = await pega(url);
-  const n = (r.corpo.match(/Produto de exemplo/gi) || []).length;
-  if (n) falhas.push(`${url}: ${n} "Produto de exemplo" do tema no ar (preço e desconto falsos)`);
-  else ok.push(`sem produto de exemplo: ${url}`);
-}
-
-if (!aberta) {
+if (fechada) {
   for (const c of ["street", "reliquia", "nuvem"]) {
     const url = `https://nimbuswear.com.br/loja/c/${c}/`;
     const r = await pega(url);
@@ -77,8 +72,17 @@ if (!aberta) {
     else if (r.status === 200) falhas.push(`${url}: coleção no ar com a vitrine fechada`);
     else falhas.push(`${r.status} ${url}: o menu da loja aponta para cá e dá erro`);
   }
+} else {
+  // Loja na tela (exemplo ou aberta): as coleções têm que estar no ar.
+  for (const c of ["street", "reliquia", "nuvem"]) {
+    const url = `https://nimbuswear.com.br/loja/c/${c}/`;
+    const r = await pega(url);
+    if (r.status !== 200) falhas.push(`${r.status} ${url}: coleção fora do ar${r.erro ? ` (${r.erro})` : ""}`);
+    else if (modo === "exemplo" && !/Loja em montagem/.test(r.corpo)) falhas.push(`${url}: sem a faixa "Loja em montagem" com produtos de exemplo`);
+    else ok.push(`${url} no ar (modo ${modo})`);
+  }
 }
 
-console.log(`monitor-ar: ${ok.length} conferências ok, ${falhas.length} falha(s). Vitrine ${aberta ? "ABERTA" : "fechada"}.`);
+console.log(`monitor-ar: ${ok.length} conferências ok, ${falhas.length} falha(s). Loja no modo ${modo}.`);
 for (const f of falhas) console.log(`  FALHA  ${f}`);
 process.exit(falhas.length ? 1 : 0);
