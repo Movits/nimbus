@@ -561,6 +561,13 @@ dele estão resolvidos. O registro do ok está em `metodo/aprovacao_dono.json`. 
 as 40 foram copiadas para `designs/acervo/RELIQUIA/` (acervo com 64 estampas). Nenhuma virou
 produto.
 
+**Faxina do `nimbus-assets` em 24/12/2026, com o sim do dono: de 45,3 para 20,8 GiB.** Saíram os
+recortes e as rodadas de teste de `metodo/_trabalho/` (19,6 GiB) e, no `.git`, um temporário de
+07/08 (2,6 GiB) e os objetos órfãos (1,7 GiB). Scripts, configurações e achados das rodadas estão
+no git privado, em `metodo/essencial/`. O método montado só do git refez as 40 com 0 px de
+diferença. **Regra: ao fechar uma rodada, apagar os recortes dela** (passos no `LEIA-ME.md` da
+proposta).
+
 Em 10/11 o dono comentou a página de conferência ponto a ponto. Os pontos principais:
 - borda pixelada em quase todas;
 - pináculos e cornija da 07;
@@ -572,7 +579,7 @@ Rodada 8: borda antisserrilhada nas 40, zoom suave na página e as correções p
 
 Em 11/11 a borda das 40 passou por revisão completa: 1.156 folhas, 114 revisores e
 confirmação por zoom. Sobraram 129 achados (95 reais). A rodada 9 foi testada em
-`metodo/_trabalho/r9/` e conferida de novo, achado por achado e na beira nova das molduras.
+`metodo/_trabalho/r9/` (hoje em `metodo/essencial/r9/`, sem as imagens) e conferida de novo, achado por achado e na beira nova das molduras.
 Subiu para o oficial em 19 peças:
 - molduras retas como traço liso pela borda de fora da linha (`lados_retos`), com a quina ou o
   arco do desenho: 09, 11, 21, 25, 26, 30, 35 e 37;
