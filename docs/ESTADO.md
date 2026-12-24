@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-11-25
+atualizado: 2026-12-23
 ---
 
 # Estado do projeto
@@ -540,7 +540,7 @@ são mais usados por nenhuma página.
   cor e já produziu laudo errado): ouro da marca `#e9c46a` = 42,5°, acima de
   ~50° puxa verde, e o detector precisa de piso de saturação.
 
-## Acabamento fino da RELÍQUIA (rodadas de 10 a 25/11, para nova conferência)
+## Acabamento fino da RELÍQUIA (fechado em 23/12, as 40 aprovadas)
 
 **As 40 estampas foram refeitas do scan original** e estão em
 `nimbus-assets/designs/_propostas-2026-10-28-acabamento/` (`estampas/`,
@@ -554,14 +554,11 @@ fica atrás de chaves novas na `pecas.json`; com a configuração oficial, a sa�
 peças sai idêntica (0 px). Contagem dos 30 pontos do dono: **26 resolvidos; 4 esperam
 decisão dele** (101, 19, 20, 107; o 110 também, fora dos 30).
 
-**Rodada 16 (26/11): as opções dos 5 pontos ficaram prontas e passaram em revisão
-independente.** O dono pediu "conserta tudo e depois eu escolho". A página de conferência
-(versão 16, mesma URL) tem a seção "Suas escolhas": ele toca a letra de cada ponto e dá o
-ok final das 40; as escolhas ficam gravadas no banco da página. Recomendadas: 101 C, 19 C,
-20 B, 107 B, 110 A. Nas duas opções do 110 a moldura inteira da 38 ganha beira suave, como
-a 37. As áreas ficam em `metodo/_trabalho/r16/` e o código novo fica atrás de chaves
-desligadas por padrão (assets `da49081`). Nada subiu para o oficial. Depois das escolhas:
-subir as opções escolhidas (na peça 07 juntar 19 e 20), refazer as provas e pedir o ok final.
+**Rodada 16, acabamento fechado em 23/12/2026.** O dono fez as 5 escolhas na página de
+conferência e **aprovou as 40 estampas**: 101 C (peça 16), 19 C e 20 B (07), 107 A (35) e
+110 A (38). As escolhas subiram para `estampas/`; as outras 36 peças não mudaram. Os 30 pontos
+dele estão resolvidos. O registro do ok está em `metodo/aprovacao_dono.json`. As 40 ainda não
+estão no `acervo/`, e nenhuma virou produto.
 
 Em 10/11 o dono comentou a página de conferência ponto a ponto. Os pontos principais:
 - borda pixelada em quase todas;
