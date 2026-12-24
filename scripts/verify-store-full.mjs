@@ -12,8 +12,11 @@
 // Uso: node scripts/verify-store-full.mjs [--json saida.json]
 
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const L = "C:/Users/rober/Nimbus/nuvemshop/assets/product-lifestyle/2026-07-16";
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const L = path.join(RAIZ, "nuvemshop/assets/product-lifestyle/2026-07-16");
 const cat = JSON.parse(fs.readFileSync(`${L}/catalog/nuvemshop-products.json`, "utf8"));
 const catArr = Array.isArray(cat) ? cat : cat.products || Object.values(cat);
 const pub = JSON.parse(fs.readFileSync(`${L}/review/publicacao-final-2026-07-17.json`, "utf8"));

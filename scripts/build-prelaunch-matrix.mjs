@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = "C:/Users/rober/Nimbus";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG_PATH = path.join(
   ROOT,
   "nuvemshop/assets/product-lifestyle/2026-07-16/catalog/nuvemshop-products.json",

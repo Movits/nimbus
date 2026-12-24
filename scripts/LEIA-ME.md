@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-11-25
+atualizado: 2026-12-24
 ---
 
 # scripts/ — o que é vivo e o que é superado
@@ -49,6 +49,7 @@ eventual migração de fornecedor (ver a tabela de módulos do `geometry/README.
 | Pipeline lifestyle v1-v3 | `generate-lifestyle-v2/v3.mjs`, `generate-nuvemshop-lifestyle-batch.mjs`, `build-lifestyle-*.mjs`, `prepare/correct/verify-nuvemshop-lifestyle-*.mjs` | Pedir à IA que desenhe a estampa falhou; capa hoje é blank + composição |
 | Diagnóstico hover de julho | `inspect-*.mjs`, `extract-live-css.mjs`, `verify-hover-live-products*.mjs` | One-off encerrado; o hover por par de cores foi REMOVIDO em 28/07 |
 | Automação de clique no painel | `publish_*.ps1`, `repair_*.ps1`, `apply_*.ps1`, `batch-upload-*.ps1`, `control-nuvemshop-window.ps1` | Clique por script não salva (ESTADO 03/08); protocolo vigente em `docs/fluxos/site-css-e-hover.md` |
+| Colheita das receitas de capa de 26/07 | `producao/colher-receitas.mjs` | A fonte (diários dos workflows de uma sessão do Claude) não existe mais; a saída ficou em `nuvemshop/producao/receitas-colhidas.json`, lida por `producao/consolidar-receitas.mjs` |
 | Verificador da auditoria de 01/08 | `vitrine/verifica-consertos.mjs` | Preso a um snapshot extinto; os checks duradouros viraram portões |
 
 ## ONE-OFF CONCLUÍDO (registro; rodar de novo só com motivo)
@@ -72,5 +73,5 @@ Não aparecem pelo nome em nenhum mapa (este e os README das subpastas), no
 | `scripts/` | `build-nuvemshop-lifestyle-manifest.mjs`, `render-nuvemshop-preview.cjs` |
 | `gemini/` | `build-pilot-compare.mjs`, `build-pilot-doc.mjs`, `test-connection.mjs` (a pasta está no ONE-OFF acima) |
 | `geometry/` | `extract-art.mjs`, `integracao-tecido.mjs` |
-| `producao/` | `auditar-cenas.mjs`, `auditar-pares.mjs`, `colher-receitas.mjs`, `miniaturas-estampas.mjs` |
+| `producao/` | `auditar-cenas.mjs`, `auditar-pares.mjs`, `miniaturas-estampas.mjs` |
 | `video/resolve/` | `nimbus-renderiza-rodada.lua` (roda pelo menu Scripts do Resolve) |

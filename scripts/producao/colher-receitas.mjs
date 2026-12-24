@@ -1,3 +1,4 @@
+// SUPERADO em 19/10/2026: a fonte (diarios dos workflows da sessao 7cf2df58 do Claude) nao existe mais, entao isto nao roda de novo. A saida ficou em nuvemshop/producao/receitas-colhidas.json, lida por consolidar-receitas.mjs. Nao usar; mapa em scripts/LEIA-ME.md.
 // Reconstroi a RECEITA de cada capa ja produzida a partir dos diarios dos
 // workflows. A partir de 26/07 o proprio `compor` grava .receita.json ao lado
 // da capa; isto e so para as 37 que ficaram para tras.

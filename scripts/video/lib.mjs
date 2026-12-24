@@ -3,9 +3,12 @@
 // com rodada.json (a receita versionada) dentro.
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const PONTEIRO_RODADA = 'C:/Users/rober/nimbus-assets/marketing/_rodada-atual.txt';
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ASSETS = process.env.NIMBUS_ASSETS || join(RAIZ, '..', 'nimbus-assets');
+export const PONTEIRO_RODADA = join(ASSETS, 'marketing', '_rodada-atual.txt').replaceAll('\\', '/');
 
 // Diretório da rodada: argumento da CLI ou o ponteiro _rodada-atual.txt.
 export function dirRodada(arg) {
