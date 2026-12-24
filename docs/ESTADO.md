@@ -561,7 +561,7 @@ dele estão resolvidos. O registro do ok está em `metodo/aprovacao_dono.json`. 
 as 40 foram copiadas para `designs/acervo/RELIQUIA/` (acervo com 64 estampas). Nenhuma virou
 produto.
 
-**Faxina do `nimbus-assets` em 24/12/2026, com o sim do dono: de 45,3 para 20,8 GiB.** Saíram os
+**Faxina do `nimbus-assets` em 24/12/2026, com o sim do dono: de 45,3 para 21,3 GiB.** Saíram os
 recortes e as rodadas de teste de `metodo/_trabalho/` (19,6 GiB) e, no `.git`, um temporário de
 07/08 (2,6 GiB) e os objetos órfãos (1,7 GiB). Scripts, configurações e achados das rodadas estão
 no git privado, em `metodo/essencial/`. O método montado só do git refez as 40 com 0 px de
