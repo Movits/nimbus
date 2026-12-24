@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Estado do projeto
@@ -557,8 +557,9 @@ decisão dele** (101, 19, 20, 107; o 110 também, fora dos 30).
 **Rodada 16, acabamento fechado em 23/12/2026.** O dono fez as 5 escolhas na página de
 conferência e **aprovou as 40 estampas**: 101 C (peça 16), 19 C e 20 B (07), 107 A (35) e
 110 A (38). As escolhas subiram para `estampas/`; as outras 36 peças não mudaram. Os 30 pontos
-dele estão resolvidos. O registro do ok está em `metodo/aprovacao_dono.json`. As 40 ainda não
-estão no `acervo/`, e nenhuma virou produto.
+dele estão resolvidos. O registro do ok está em `metodo/aprovacao_dono.json`. Em 24/12
+as 40 foram copiadas para `designs/acervo/RELIQUIA/` (acervo com 64 estampas). Nenhuma virou
+produto.
 
 Em 10/11 o dono comentou a página de conferência ponto a ponto. Os pontos principais:
 - borda pixelada em quase todas;
