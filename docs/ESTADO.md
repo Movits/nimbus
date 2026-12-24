@@ -460,7 +460,7 @@ são mais usados por nenhuma página.
   tratamento v1 das 40 referências da RELÍQUIA concluído (07/08). A fila
   operacional vive no brain (`wiki/concepts/fila-de-estampas.md`).
 - **Capas: o lote de 77 segue REPROVADO (26/07)** e os 77 PNG foram movidos em
-  09/08 para `_arquivo-2026-08-09/` (pasta local, fora do git). O compositor
+  09/08 para `_arquivo-2026-08-09/`, que está na quarentena da faxina de 24/12. O compositor
   novo tem 3 pilotos aprovados. **A reconstrução do catálogo agora é parte da
   remontagem na IzzyPrint** — não reconstruir sobre blanks YouDraw.
 
@@ -567,6 +567,19 @@ recortes e as rodadas de teste de `metodo/_trabalho/` (19,6 GiB) e, no `.git`, u
 no git privado, em `metodo/essencial/`. O método montado só do git refez as 40 com 0 px de
 diferença. **Regra: ao fechar uma rodada, apagar os recortes dela** (passos no `LEIA-ME.md` da
 proposta).
+
+**Faxina do projeto em 24/12/2026, com o sim do dono.** Saíram para uma quarentena fora do projeto,
+de onde tudo volta, 530 arquivos (cerca de 270 MB): as pastas `_arquivo-*` do Nimbus, a
+`_arquivo-2026-08-12-triagem` do `nimbus-assets`, `tmp_wf/` e os prints de `nuvemshop/qa/` de julho
+(os `metrics.json` ficaram). Decisões do dono no mesmo dia:
+- a estrutura atual das pastas fica. A reorganização em pastas numeradas (`01-estampas` a
+  `06-documentos`), feita de 12 a 14/09 na branch `claude/adoring-dijkstra-ticzr8` dos três
+  repositórios, não será juntada; ela tira as gravuras originais que o método da RELÍQUIA lê;
+- o treino de edição de vídeo de 24/08 fica em `marketing/`;
+- as 4 gravuras "só no traço" de 26/10 esperam o veredito dele.
+
+**Só existem no disco do dono**, sem cópia em nenhum dos repositórios: cerca de 1,9 GB de fotos e
+capas do catálogo YouDraw em `nuvemshop/assets/` (medido em 24/12/2026).
 
 Em 10/11 o dono comentou a página de conferência ponto a ponto. Os pontos principais:
 - borda pixelada em quase todas;

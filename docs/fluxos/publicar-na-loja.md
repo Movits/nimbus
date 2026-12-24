@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-08-11
+atualizado: 2026-12-24
 ---
 
 # Fluxo: publicar capas na Nuvemshop
@@ -8,7 +8,7 @@ atualizado: 2026-08-11
 **Nada é publicado sem autorização explícita do dono, produto a produto.**
 
 > [!warning] ⛔ O lote de 77 capas segue REPROVADO (26/07) e os PNG saíram do
-> disco versionado em 09/08 (`_arquivo-2026-08-09/`). Hoje só os 3 pilotos
+> disco versionado em 09/08 (`_arquivo-2026-08-09/`, na quarentena da faxina de 24/12/2026). Hoje só os 3 pilotos
 > aprovados existiriam para publicar (352718999 branca, 352889132 preta,
 > 352618878 preta). O resto depende da remontagem na IzzyPrint — ver
 > `docs/ESTADO.md`.

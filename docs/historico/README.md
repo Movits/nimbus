@@ -1,6 +1,6 @@
 ---
 status: historico
-atualizado: 2026-08-11
+atualizado: 2026-12-24
 ---
 
 # Histórico: o que caiu, e por quê
@@ -49,4 +49,4 @@ por este índice.
 
 `_arquivo-2026-07/` — 14 capas geradas com régua invalidada, refs do mesmo lote,
 o kit manual de 18/07 e 109 scripts descartáveis. Pode apagar depois da
-conferência.
+conferência. Está na quarentena da faxina de 24/12/2026 (pasta local do dono, fora do projeto).

@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-08-11
+atualizado: 2026-12-24
 ---
 
 # designs/ — artes das estampas (POD)
@@ -13,7 +13,11 @@ atualizado: 2026-08-11
 > `organize-designs.mjs` (que auto-detecta fundo verde/magenta) vale só para
 > material legado. Os prompts antigos foram para `docs/historico/raiz/`.
 
-As **imagens não vão pro GitHub** (repo público) — ficam local + Drive.
+> [!info] 24/12/2026: a arte vive no repositório privado, com índice em
+> `nimbus-assets/designs/LEIA-ME.md`; a estampa pronta está em `nimbus-assets/designs/acervo/`.
+> A estrutura abaixo é a do catálogo antigo, e `originais/` está vazia.
+
+As **imagens não vão pro GitHub** (repo público).
 
 ## Estrutura (por COLEÇÃO)
 ```

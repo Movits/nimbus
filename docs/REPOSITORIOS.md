@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-08-11
+atualizado: 2026-12-24
 ---
 
 # Os três repositórios
@@ -49,10 +49,16 @@ no `nimbus/docs/`, **por que se faz e quando** mora no brain.
 
 | Caminho | O que é |
 |---|---|
-| `designs/prontos/**` | as artes oficiais, prontas para composição |
-| `designs/originais/**` | os arquivos de origem |
-| `nuvemshop/assets/producao-capas/**/*.png` | blanks e capas compostas |
-| `nuvemshop/assets/product-lifestyle/2026-07-16/catalog/references/**` | os 49 mockups planos, que são a régua de placement |
+| `designs/acervo/**` | as 64 estampas prontas para produzir (índice em `designs/LEIA-ME.md`) |
+| `designs/referencias/**` | as gravuras de origem da RELÍQUIA e o tratamento do dono |
+| `designs/prontos/**` | as artes do catálogo YouDraw antigo, que o portão de 300 DPI confere |
+| `casting/`, `marketing/`, `amostras/` | fotos com modelo, campanhas e vídeos das amostras |
+| `nuvemshop/tema-baires/` | o tema licenciado da loja, que nunca vai ao público |
+| `documentos/` | o pedido de marca no INPI |
+
+Saíram do disco e voltam só pelo histórico do git privado: `designs/originais/` (boa parte está em
+`designs/_historico/catalogo-youdraw/originais/`), os blanks de `producao-capas/` (28/07) e os
+49 mockups planos de `catalog/references/` (12/08).
 
 ## A chave da API
 
