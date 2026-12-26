@@ -49,7 +49,7 @@ no `nimbus/docs/`, **por que se faz e quando** mora no brain.
 
 | Caminho | O que é |
 |---|---|
-| `designs/acervo/**` | as 64 estampas prontas para produzir (índice em `designs/LEIA-ME.md`) |
+| `designs/acervo/**` | as 49 estampas aprovadas pelo dono (índice em `designs/LEIA-ME.md`) |
 | `designs/referencias/**` | as gravuras de origem da RELÍQUIA e o tratamento do dono |
 | `designs/prontos/**` | as artes do catálogo YouDraw antigo, que o portão de 300 DPI confere |
 | `casting/`, `marketing/`, `amostras/` | fotos com modelo, campanhas e vídeos das amostras |

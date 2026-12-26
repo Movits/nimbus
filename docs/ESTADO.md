@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Estado do projeto
@@ -21,6 +21,15 @@ agir e atualize ao sair (`npm run sessao:fim` cobra). A crônica de julho a
 - Contra qualquer outro documento vale a regra de sempre: documento fora de
   `docs/` que contradiga um de dentro perde.
 - Contra o ar, **o ar vence**: confira e corrija o documento.
+
+## Acervo conferido pelo dono (26/12/2026)
+
+O dono conferiu os assets. Ficaram 49 estampas em `nimbus-assets/designs/acervo/` (40 da RELÍQUIA,
+7 de STREET, `asas-livro` e o logo). As 7 de STREET foram refeitas sem o verde do fundo antigo e
+em 300 DPI; **falta o ok dele nas versões novas**. Saíram 118 imagens não marcadas (voltam pelo git
+do `nimbus-assets`), inclusive a linha gótica e quase todo o `designs/prontos/`, as artes do
+catálogo YouDraw: recompor capa antiga exige recuperá-las antes. As 9 fotos de
+`marketing/2026-07-29-vitrine/` ficaram porque `build-media.mjs` precisa delas.
 
 ## Site com um só desenho (11 e 12/11/2026)
 
@@ -481,7 +490,7 @@ são mais usados por nenhuma página.
   Ecobag) e 48 artes passam dos 30 cm do editor público — confirmar limites na
   conta antes de remontar.
 - **ACERVO DE ESTAMPAS FECHADO: 24 prontas, e desde 18/08 num LUGAR SÓ** —
-  nimbus-assets `designs/acervo/`, uma pasta por coleção (STREET 11, gótica 8,
+  nimbus-assets `designs/acervo/`, na época uma pasta por coleção (STREET 11, gótica 8,
   RELÍQUIA 3, NUVEM 1, _marca 1), com nome limpo, sem o sufixo de rota de
   tratamento. Antes estavam espalhadas em `_retrabalho-2026-08/`, separadas por
   rota e não por coleção. A classificação veio da triagem do dono de 06/08 e da
@@ -558,7 +567,7 @@ decisão dele** (101, 19, 20, 107; o 110 também, fora dos 30).
 conferência e **aprovou as 40 estampas**: 101 C (peça 16), 19 C e 20 B (07), 107 A (35) e
 110 A (38). As escolhas subiram para `estampas/`; as outras 36 peças não mudaram. Os 30 pontos
 dele estão resolvidos. O registro do ok está em `metodo/aprovacao_dono.json`. Em 24/12
-as 40 foram copiadas para `designs/acervo/RELIQUIA/` (acervo com 64 estampas). Nenhuma virou
+as 40 foram copiadas para `designs/acervo/RELIQUIA/` (acervo com 64 estampas naquele dia, 49 desde 26/12). Nenhuma virou
 produto.
 
 **Faxina do `nimbus-assets` em 24/12/2026, com o sim do dono: de 45,3 para 21,3 GiB.** Saíram os
