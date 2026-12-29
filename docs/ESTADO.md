@@ -27,7 +27,7 @@ agir e atualize ao sair (`npm run sessao:fim` cobra). A crônica de julho a
 O dono conferiu os assets. Ficaram 49 estampas (51 desde 29/12, com as duas nuvens a mais) em `nimbus-assets/designs/acervo/` (40 da RELÍQUIA,
 7 de STREET, `asas-livro` e o logo). As 7 de STREET foram refeitas sem o verde do fundo antigo e
 em 300 DPI; em 29/12, depois de duas rodadas, faltam o
-ok dele na Aparecida e no anjo com livro e **a escolha do escudo do São Miguel** (6 ideias enviadas). Saíram 118 imagens não marcadas (voltam pelo git
+ok dele na Aparecida e no anjo com livro e **a escolha do São Miguel** (escudo "Quis ut Deus" ou balança, as duas prontas). Saíram 118 imagens não marcadas (voltam pelo git
 do `nimbus-assets`), inclusive a linha gótica e quase todo o `designs/prontos/`, as artes do
 catálogo YouDraw: recompor capa antiga exige recuperá-las antes. As 9 fotos de
 `marketing/2026-07-29-vitrine/` ficaram porque `build-media.mjs` precisa delas.
