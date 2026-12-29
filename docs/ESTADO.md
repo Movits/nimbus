@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-12-26
+atualizado: 2026-12-29
 ---
 
 # Estado do projeto
@@ -26,7 +26,8 @@ agir e atualize ao sair (`npm run sessao:fim` cobra). A crônica de julho a
 
 O dono conferiu os assets. Ficaram 49 estampas em `nimbus-assets/designs/acervo/` (40 da RELÍQUIA,
 7 de STREET, `asas-livro` e o logo). As 7 de STREET foram refeitas sem o verde do fundo antigo e
-em 300 DPI; **falta o ok dele nas versões novas**. Saíram 118 imagens não marcadas (voltam pelo git
+em 300 DPI; em 29/12 ele aprovou 3 e pediu ajuste em 4, já feito;
+**falta o ok dele nessas 4**. Saíram 118 imagens não marcadas (voltam pelo git
 do `nimbus-assets`), inclusive a linha gótica e quase todo o `designs/prontos/`, as artes do
 catálogo YouDraw: recompor capa antiga exige recuperá-las antes. As 9 fotos de
 `marketing/2026-07-29-vitrine/` ficaram porque `build-media.mjs` precisa delas.
