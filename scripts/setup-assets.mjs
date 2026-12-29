@@ -3,8 +3,10 @@
 // O projeto vive em dois repositorios irmaos: o publico (codigo, documentacao,
 // medicoes, receitas) e o privado `nimbus-assets` (artes, blanks, mockups).
 //
-// Todos os scripts usam caminho relativo a raiz do projeto — `designs/prontos/
-// S6-...png`, `nuvemshop/assets/producao-capas/<id>/<id>-preta-blank.png`.
+// designs/prontos saiu daqui em 29/12/2026: as artes do catalogo antigo ficam so
+// no privado, para nao haver copia velha de estampa em dois lugares.
+//
+// Varios scripts usam caminho relativo a raiz do projeto — `nuvemshop/assets/producao-capas/<id>/<id>-preta-blank.png`.
 // Reescrever isso em 70 scripts seria pior que ligar as duas arvores aqui.
 //
 // Este script MESCLA as pastas de asset dentro da arvore principal, copiando
@@ -18,7 +20,6 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const LIGACOES = [
-  "designs/prontos",
   "designs/originais",
   "nuvemshop/assets/product-lifestyle/2026-07-16/catalog/references",
 ];
@@ -53,8 +54,8 @@ export function ligarAssets({ assets } = {}) {
 
   // SEMPRE MESCLA, nunca liga nem pula.
   //
-  // Ligar por symlink nao serve: `designs/prontos` JA EXISTE no repositorio
-  // publico como esqueleto de 31 `descrição.txt`, e um link substituiria essa
+  // Ligar por symlink nao serve: `producao-capas` JA EXISTE no repositorio
+  // publico, com as receitas .json, e um link substituiria essa
   // arvore versionada. Pular tambem nao serve: era o que meu primeiro esboco
   // fazia, e as artes nunca chegavam.
   //

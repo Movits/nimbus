@@ -52,7 +52,8 @@ node scripts/setup-assets.mjs
   com calendário, personas, precificação, decisões e a pasta fiscal.
 
 O `setup-assets.mjs` mescla as árvores do público e do privado (copia só o que
-falta, é idempotente). Sem ele os caminhos `designs/prontos/...` não existem.
+falta, é idempotente). As estampas não são copiadas: elas moram só em
+`nimbus-assets/designs/acervo/`.
 
 Se o clone de um privado falhar por autenticação, peça ao dono para conectar a
 conta GitHub `Movits` nesta sessão. **Não peça, não receba e não guarde token em

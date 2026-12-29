@@ -22,7 +22,7 @@ Config JSON: `{ model, prompt, refs:[caminhos], aspectRatio:"1:1", outDir, prefi
 
 ## Fonte da arte
 
-As artes originais limpas e transparentes (~3000px) estão em `designs/prontos/<COLECAO>/costas/*.png` (NUVEM/RELIQUIA/STREET). Usar como referência de fidelidade. NÃO extrair do mockup nem buscar na YouDraw.
+As artes aprovadas, transparentes e a 300 DPI, estão em `../nimbus-assets/designs/acervo/<COLECAO>/*.png` (NUVEM/RELIQUIA/STREET). Usar como referência de fidelidade. NÃO extrair do mockup nem buscar na YouDraw.
 
 ## Regras (aprendidas na marra)
 

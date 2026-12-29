@@ -12,7 +12,8 @@ levantado por conferência **visual** de conteúdo, não por nome de arquivo.
 Isso importa: casar por proporção de imagem errou feio (ligou o Brasão ao São
 Jorge e o Espírito Santo ao azulejo).
 
-As artes ficam no repositório privado, em `designs/prontos/<COLEÇÃO>/<vista>/`.
+As artes deste mapeamento são as do catálogo YouDraw antigo; as cópias ficam no
+repositório privado, em `designs/_historico/catalogo-youdraw/`. Peça nova usa `designs/acervo/`.
 
 ## A armadilha do sufixo
 

@@ -49,9 +49,9 @@ no `nimbus/docs/`, **por que se faz e quando** mora no brain.
 
 | Caminho | O que é |
 |---|---|
-| `designs/acervo/**` | as 51 estampas do acervo (índice em `designs/LEIA-ME.md`) |
+| `designs/acervo/**` | as 51 estampas do acervo (índice em `designs/LEIA-ME.md`), que o portão de 300 DPI confere |
 | `designs/referencias/**` | as gravuras de origem da RELÍQUIA e o tratamento do dono |
-| `designs/prontos/**` | as artes do catálogo YouDraw antigo, que o portão de 300 DPI confere |
+| `designs/prontos/**` | o que resta das artes do catálogo YouDraw antigo; não usar em peça nova |
 | `casting/`, `marketing/`, `amostras/` | fotos com modelo, campanhas e vídeos das amostras |
 | `nuvemshop/tema-baires/` | o tema licenciado da loja, que nunca vai ao público |
 | `documentos/` | o pedido de marca no INPI |

@@ -1,6 +1,6 @@
 ---
 status: vigente
-atualizado: 2026-08-03
+atualizado: 2026-12-29
 ---
 
 # Receita de export de arte: 300 DPI, pinado
@@ -37,20 +37,15 @@ recorte é que entrega o PNG transparente).
 ## O portão
 
 `npm run producao:dpi300` (`scripts/producao/lint-export-300dpi.mjs`, dentro
-do `vitrine:portoes`): varre `designs/prontos/<COLECAO>/<posicao>/`, encaixa a
-proporção de cada PNG na caixa da posição e mede o DPI nesse pior caso.
-Abaixo de 300, o portão falha e diz o tamanho exato que falta.
+do `vitrine:portoes`): confere cada PNG de `nimbus-assets/designs/acervo/`
+contra o índice `acervo/LEIA-ME.md`. Falha se os pixels não são os do índice, se
+não dão 300 DPI no tamanho em cm que o índice declara, se há arquivo fora do
+índice (versão alternativa não mora no acervo) ou linha sem arquivo.
 
-- Precisa dos assets privados mesclados (`node scripts/setup-assets.mjs`);
-  por isso roda na máquina local, não no deploy do repo público
-  (`SKIP_ASSETS=1` só para ambiente declaradamente sem assets).
-- **Baseline datada de 03/08** (`scripts/producao/export-300dpi.baseline.json`):
-  as 64 artes legadas do padrão de 3500 px ficam toleradas com dimensões
-  congeladas, como pendência de re-export. A decisão de plataforma SAIU em
-  07/08 (IzzyPrint): o re-export a 300 DPI virou pré-requisito ativo da
-  remontagem do catálogo (`docs/ESTADO.md`, Pendências 2). A lista só encolhe;
-  entrada nova para arte nova é rebaixar o portão, e portão não vira
-  informativo.
+- Acha o privado em `../nimbus-assets` ou em `NIMBUS_ASSETS`; roda na máquina
+  local, não no deploy (`SKIP_ASSETS=1` só para ambiente sem os assets).
+- Até 29/12/2026 ele varria `designs/prontos/`, as artes do catálogo YouDraw, com
+  uma baseline de 64 artes legadas. As artes saíram daqui e a baseline foi junto.
 
 ## O que isso muda para a frente NUVEM
 

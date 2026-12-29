@@ -1,112 +1,72 @@
-// Portão da receita de export a 300 DPI (P1-1c do conselho r4, 03/08/2026).
-// Receita pinada em docs/verdades/receita-export-300dpi.md: toda arte NOVA
-// nasce com pixel para 300 DPI no MAIOR tamanho em que pode imprimir
-// (costas de 40 cm de altura = 4724 px; caixa IzzyPrint 30x40 cm =
-// 3543x4724 px). Serve YouDraw e IzzyPrint. Ampliar depois NÃO cria detalhe:
-// o finalize-prints só declara a densidade e evita reamostragem do RIP.
+// Portão da receita de export a 300 DPI (docs/verdades/receita-export-300dpi.md).
 //
-// O que ele faz: varre os PNGs de designs/prontos/<COLECAO>/<posicao>/,
-// encaixa a proporção de cada arte na caixa máxima de impressão da posição
-// (teto real do catálogo, auditoria 2026-07-22, a mesma tabela do
-// finalize-prints) e calcula o DPI nesse pior caso. Abaixo de 300, falha.
+// Desde 29/12/2026 ele confere o ACERVO, no repositório privado:
+// nimbus-assets/designs/acervo/<COLECAO>/<arte>.png contra o índice
+// designs/acervo/LEIA-ME.md. Antes varria designs/prontos/, as artes do catálogo
+// YouDraw antigo, que saíram do disco deste repositório.
 //
-// Baseline datada (export-300dpi.baseline.json): as artes que JÁ EXISTIAM em
-// 03/08, exportadas no padrão antigo de 3500 px (~222 DPI), ficam listadas com
-// as dimensões congeladas como pendência de re-export (ESTADO, pendência 0:
-// aguarda a decisão de plataforma). A lista só encolhe: arquivo que passou a
-// cumprir 300 DPI derruba o build até sair da baseline, e arquivo novo ou
-// redimensionado nunca entra por ela.
+// Falha quando:
+//   - há PNG no acervo que não está no índice, ou linha do índice sem arquivo
+//     (versão alternativa não mora no acervo: um arquivo por arte, o aprovado);
+//   - os pixels do arquivo não são os do índice;
+//   - os pixels não dão 300 DPI no tamanho em cm que o índice declara.
 //
-// Este portão precisa dos assets privados mesclados (node scripts/setup-assets.mjs);
-// os PNGs de designs/prontos não vivem no repo público, então ele roda na
-// máquina local (npm run vitrine:portoes), não no deploy.yml. SKIP_ASSETS=1
-// pula em ambiente declaradamente sem assets, como SKIP_REDE no link-check.
+// Acha o privado em ../nimbus-assets ou em NIMBUS_ASSETS. SKIP_ASSETS=1 pula em
+// ambiente declaradamente sem assets, como o CI do repositório público.
 import fs from "node:fs";
 import path from "node:path";
 
 const RAIZ = path.resolve(import.meta.dirname, "..", "..");
-const DIR = path.join(RAIZ, "designs", "prontos");
-const BASELINE = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "export-300dpi.baseline.json"), "utf-8"));
-const DPI_MIN = 300;
-
-// caixa máxima de impressão por posição, em cm (largura x altura) — o teto
-// real do catálogo, conferido em nuvemshop/auditoria/2026-07-22-dimensoes-arte/
-const CAIXA_CM = {
-  costas: { w: 35.2, h: 40.0 },
-  frente: { w: 35.2, h: 35.1 },
-  peito: { w: 9.4, h: 14.6 },
-  manga: { w: 9.0, h: 9.0 },
-  laser: { w: 15.0, h: 15.0 },
-};
-const IGNORAR = new Set(["mockups", "_mestres", "_inbox"]);
-
-function dimsPng(p) {
-  const b = fs.readFileSync(p);
-  if (b.toString("ascii", 12, 16) !== "IHDR") return null;
-  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
-}
+const ACERVO = path.join(path.resolve(RAIZ, process.env.NIMBUS_ASSETS ?? "../nimbus-assets"), "designs", "acervo");
+const DPI = 300;
 
 if (process.env.SKIP_ASSETS) {
-  console.log("lint-export-300dpi: SKIP_ASSETS=1, ambiente sem os assets privados; portão pulado DE PROPÓSITO (rode sem a flag na máquina com setup-assets)");
+  console.log("lint-export-300dpi: SKIP_ASSETS=1, ambiente sem os assets privados; portão pulado DE PROPÓSITO");
   process.exit(0);
 }
-
-const alvos = [];
-if (fs.existsSync(DIR))
-  for (const colecao of fs.readdirSync(DIR, { withFileTypes: true })) {
-    if (!colecao.isDirectory()) continue;
-    for (const pos of fs.readdirSync(path.join(DIR, colecao.name), { withFileTypes: true })) {
-      if (!pos.isDirectory() || IGNORAR.has(pos.name) || !CAIXA_CM[pos.name]) continue;
-      for (const f of fs.readdirSync(path.join(DIR, colecao.name, pos.name)))
-        if (f.toLowerCase().endsWith(".png"))
-          alvos.push({ rel: `designs/prontos/${colecao.name}/${pos.name}/${f}`, caixa: CAIXA_CM[pos.name] });
-    }
-  }
-
-if (!alvos.length) {
-  console.error(
-    "LINT-EXPORT-300DPI FALHOU:\n  - nenhum PNG em designs/prontos/*/(costas|frente|peito|manga)/.\n" +
-    "    Os assets privados não estão mesclados: rode `node scripts/setup-assets.mjs`.\n" +
-    "    Em ambiente sem os assets (CI do repo público), use SKIP_ASSETS=1 explicitamente."
-  );
+const indice = path.join(ACERVO, "LEIA-ME.md");
+if (!fs.existsSync(indice)) {
+  console.error(`LINT-EXPORT-300DPI FALHOU:\n  - índice do acervo não encontrado em ${indice}.\n    Clone o nimbus-assets ao lado deste repositório ou aponte NIMBUS_ASSETS.`);
   process.exit(1);
 }
 
-const erros = [];
-let ok = 0, legado = 0;
-const vistas = new Set();
-for (const { rel, caixa } of alvos) {
-  const d = dimsPng(path.join(RAIZ, rel));
-  if (!d) { erros.push(`${rel}: PNG ilegível (IHDR não encontrado)`); continue; }
-  // encaixa a proporção na caixa máxima e mede o DPI nesse pior caso
-  const impW = Math.min(caixa.w, caixa.h * (d.w / d.h));
-  const impH = impW * (d.h / d.w);
-  const dpi = Math.min(d.w / (impW / 2.54), d.h / (impH / 2.54));
-  const congelada = BASELINE[rel];
-  if (congelada) vistas.add(rel);
-  if (dpi >= DPI_MIN) {
-    ok++;
-    if (congelada)
-      erros.push(`${rel}: agora cumpre ${Math.round(dpi)} DPI; remova a entrada da baseline (a lista só encolhe)`);
-    continue;
-  }
-  if (congelada && congelada === `${d.w}x${d.h}`) { legado++; continue; } // legado datado de 03/08, re-export pendente
-  const fator = DPI_MIN / dpi;
-  const alvoPx = `${Math.ceil(d.w * fator)}x${Math.ceil(d.h * fator)} px`;
-  erros.push(
-    `${rel}: ${d.w}x${d.h} px = ${Math.round(dpi)} DPI no maior uso (${impW.toFixed(1)}x${impH.toFixed(1)} cm); ` +
-    `mínimo ${DPI_MIN} DPI = ${alvoPx}. Exporte da FONTE nesse tamanho; ampliar não cria detalhe` +
-    (congelada ? " (o arquivo mudou de tamanho e continua abaixo do mínimo; a baseline não cobre re-export incompleto)" : "")
-  );
+function dimsPng(p) {
+  const b = Buffer.alloc(24), fd = fs.openSync(p, "r");
+  try { fs.readSync(fd, b, 0, 24, 0); } finally { fs.closeSync(fd); }
+  return b.toString("ascii", 12, 16) === "IHDR" ? { w: b.readUInt32BE(16), h: b.readUInt32BE(20) } : null;
 }
-for (const rel of Object.keys(BASELINE)) {
-  if (rel === "_comentario" || vistas.has(rel)) continue;
-  // entrada sem arquivo no disco não derruba: máquinas com assets desatualizados
-  // não podem quebrar o portão dos outros; a limpeza acontece na máquina do dono.
+
+// linhas "| ... | arte | ... | 3743×5906 | 32 × 50 cm | ..." das duas tabelas:
+// na das coleções a arte é a 2ª coluna; na da RELÍQUIA, a 1ª
+const COLECOES = new Set(["STREET", "NUVEM", "_marca"]);
+const linhas = new Map();
+for (const l of fs.readFileSync(indice, "utf-8").split(/\r?\n/)) {
+  const c = l.split("|").map((x) => x.trim()).slice(1);
+  const i = c.findIndex((x) => /^\d+×\d+$/.test(x));
+  const cm = i > 0 && c[i + 1]?.match(/^(\d+) × (\d+) cm$/);
+  if (!cm) continue;
+  const chave = COLECOES.has(c[0]) ? `${c[0]}/${c[1]}` : `RELIQUIA/${c[0]}`;
+  const [w, h] = c[i].split("×").map(Number);
+  linhas.set(chave, { w, h, cmW: Number(cm[1]), cmH: Number(cm[2]) });
 }
+
+const erros = [], vistas = new Set();
+const pngs = fs.readdirSync(ACERVO, { recursive: true }).map((f) => f.replaceAll("\\", "/")).filter((f) => /\.png$/i.test(f));
+for (const f of pngs) {
+  const chave = f.replace(/\.png$/i, ""), l = linhas.get(chave), d = dimsPng(path.join(ACERVO, f));
+  if (!l) { erros.push(`${f}: não está no índice do acervo (só a versão aprovada mora ali)`); continue; }
+  vistas.add(chave);
+  if (!d) { erros.push(`${f}: PNG ilegível (IHDR não encontrado)`); continue; }
+  if (d.w !== l.w || d.h !== l.h) erros.push(`${f}: tem ${d.w}×${d.h} px e o índice diz ${l.w}×${l.h}`);
+  // o índice arredonda os cm; a comparação arredonda igual
+  const cmW = Math.round((d.w / DPI) * 2.54), cmH = Math.round((d.h / DPI) * 2.54);
+  if (cmW < l.cmW || cmH < l.cmH) erros.push(`${f}: a ${DPI} DPI imprime ${cmW} × ${cmH} cm e o índice promete ${l.cmW} × ${l.cmH}. Exporte da FONTE maior; ampliar não cria detalhe`);
+}
+for (const chave of linhas.keys()) if (!vistas.has(chave)) erros.push(`${chave}: está no índice e não tem arquivo`);
+if (!pngs.length) erros.push("nenhum PNG no acervo");
 
 if (erros.length) {
   console.error("LINT-EXPORT-300DPI FALHOU:\n" + erros.map((e) => "  - " + e).join("\n"));
   process.exit(1);
 }
-console.log(`lint-export-300dpi OK: ${alvos.length} artes conferidas, ${ok} a 300 DPI ou mais, ${legado} legadas na baseline de 03/08 (re-export pendente, ESTADO pendência 0); arte nova só nasce a 300 DPI`);
+console.log(`lint-export-300dpi OK: ${pngs.length} artes do acervo batem com o índice e têm ${DPI} DPI no tamanho declarado`);

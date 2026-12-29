@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
-const source = path.join(root, "designs", "prontos", "_marca", "logo-icone-nuvem-v2.png");
+const source = path.join(path.resolve(root, process.env.NIMBUS_ASSETS ?? "../nimbus-assets"), "designs", "prontos", "_marca", "logo-icone-nuvem-v2.png");
 const outDir = path.join(root, "marketing", "social", "lancamento-2026-07-22");
 const colors = {
   sky: "#dcebfa",

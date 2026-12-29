@@ -2,7 +2,7 @@
 // Uso: node scripts/make-favicons-e-mobile.mjs
 import sharp from 'sharp'
 
-const ICON = 'designs/prontos/_marca/logo-icone-nuvem-v2.png'
+const ICON = `${process.env.NIMBUS_ASSETS ?? '../nimbus-assets'}/designs/prontos/_marca/logo-icone-nuvem-v2.png`
 const OUT = 'public/img'
 
 async function favicons() {
